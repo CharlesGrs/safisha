@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tell us about you — Safisha</title>
-<meta name="description" content="Seven quick questions about how you find and hire a cleaner. It takes about a minute.">
+<meta name="description" content="Six quick questions about how you find and hire a cleaner. It takes about a minute.">
 <meta property="og:title" content="What if booking a trusted cleaner took 60 seconds?">
-<meta property="og:description" content="Seven quick questions. It takes about a minute.">
+<meta property="og:description" content="Six quick questions. It takes about a minute.">
 <meta name="theme-color" content="#0e2420">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f5c4c'/%3E%3Cpath d='M46 14c4 26 10 32 36 36-26 4-32 10-36 36-4-26-10-32-36-36 26-4 32-10 36-36z' fill='%23e9f25a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--lemon)}
 
   <section class="step on" data-step="intro">
     <h1>What if booking a trusted cleaner took <em>60 seconds?</em></h1>
-    <p class="lead">We're building Safisha to make that real. Tell us how you find and hire a cleaner today: seven quick questions, about a minute.</p>
+    <p class="lead">We're building Safisha to make that real. Tell us how you find and hire a cleaner today: six quick questions, about a minute.</p>
     <div class="nav"><button class="btn" data-next>Start</button></div>
   </section>
 
@@ -148,19 +148,13 @@ input:focus,textarea:focus{outline:none;border-color:var(--lemon)}
     <div class="nav"><button class="back" data-back>Back</button><button class="btn" data-next>Next</button></div>
   </section>
 
-  <section class="step" data-step="email">
-    <h2>Last one: what's your email?</h2>
-    <input type="email" id="email" maxlength="190" placeholder="you@example.com" autocomplete="email" aria-label="Your email address">
-    <p class="note">We'll only use it to tell you about Safisha. No spam, and we won't share it.</p>
-    <p class="err" id="err" role="alert"></p>
-    <div class="nav"><button class="back" data-back>Back</button><button class="btn" id="send">Send my answers</button></div>
-  </section>
-
   <section class="step" data-step="done">
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0c5 34 16 45 50 50-34 5-45 16-50 50-5-34-16-45-50-50 34-5 45-16 50-50z"/></svg></div>
     <h1>Asante<em>.</em></h1>
-    <p class="lead">Your answers are in. They go straight into how we build Safisha.</p>
-    <div class="nav"><a class="btn" href="/download">Get the app</a></div>
+    <p class="lead" id="saved" aria-live="polite">Saving your answers…</p>
+    <p class="lead" style="margin-top:-14px">Safisha is live. Create your account to book a trusted cleaner, or to find work as one.</p>
+    <p class="err" id="err" role="alert"></p>
+    <div class="nav" style="flex-wrap:wrap"><a class="btn" href="/">Create my account</a><button class="back hide" id="retry">Try saving again</button></div>
   </section>
 </main>
 
@@ -180,6 +174,7 @@ function show(i) {
   var asking = at >= 1 && at <= questions;
   document.getElementById('count').textContent = asking ? at + ' of ' + questions : '';
   document.getElementById('bar').style.width = (at === 0 ? 0 : Math.min(at, questions) / questions * 100) + '%';
+  if (at === steps.length - 1) save();
   window.scrollTo(0, 0);
   var heading = steps[at].querySelector('h1, h2');
   if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
@@ -203,11 +198,12 @@ document.addEventListener('click', function (e) {
 
 function text(id) { return document.getElementById(id).value.trim(); }
 
-document.getElementById('send').addEventListener('click', function () {
-  var btn = this, err = document.getElementById('err'), email = text('email');
-  err.textContent = '';
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; return; }
+var saved = false, saving = false;
 
+/** Sends the answers once, when the closing screen appears. Nothing identifies the person. */
+function save() {
+  if (saved || saving) return;
+  var note = document.getElementById('saved'), err = document.getElementById('err'), retry = document.getElementById('retry');
   var found = answers.found_via === 'Other' && text('found-other') ? 'Other: ' + text('found-other') : answers.found_via;
   var row = {
     found_via: found || null,
@@ -217,27 +213,25 @@ document.getElementById('send').addEventListener('click', function () {
     bad_experience: answers.bad_experience || null,
     bad_experience_detail: answers.bad_experience === 'yes' ? (text('bad-detail') || null) : null,
     would_use_app: answers.would_use_app || null,
-    three_taps: answers.three_taps || null,
-    email: email
+    three_taps: answers.three_taps || null
   };
-
-  btn.disabled = true; btn.textContent = 'Sending…';
+  saving = true; err.textContent = ''; retry.classList.add('hide'); note.textContent = 'Saving your answers…';
   fetch(API, {
     method: 'POST',
     headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify(row)
   }).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    show(steps.length - 1);
+    saved = true; saving = false;
+    note.textContent = 'Your answers are in. They go straight into how we build Safisha.';
   }).catch(function () {
+    saving = false; note.textContent = '';
     err.textContent = "We couldn't save your answers. Check your connection and try again.";
-    btn.disabled = false; btn.textContent = 'Send my answers';
+    retry.classList.remove('hide');
   });
-});
+}
 
-document.getElementById('email').addEventListener('keydown', function (e) {
-  if (e.key === 'Enter') document.getElementById('send').click();
-});
+document.getElementById('retry').addEventListener('click', save);
 
 show(0);
 </script>
