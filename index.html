@@ -1,77 +1,35 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safisha — a cleaner at your door</title>
-<meta name="description" content="Book a rated cleaner near you in minutes. Download Safisha for Android.">
-<meta property="og:title" content="Safisha — a cleaner at your door">
-<meta property="og:description" content="Book a rated cleaner near you in minutes. Download for Android.">
-<meta name="theme-color" content="#0e2420">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f5c4c'/%3E%3Cpath d='M46 14c4 26 10 32 36 36-26 4-32 10-36 36-4-26-10-32-36-36 26-4 32-10 36-36z' fill='%23e9f25a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0e2420;--pine:#0f5c4c;--lemon:#e9f25a;--mist:#a9bdb6}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--ink);color:#fff;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:hidden}
-main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;isolation:isolate;overflow:hidden}
-/* soft glow behind the content */
-main::before{content:"";position:absolute;z-index:-2;width:min(900px,140vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(15,92,76,.85),rgba(15,92,76,0) 70%);top:50%;left:50%;transform:translate(-50%,-52%)}
-.spark{position:absolute;z-index:-1;fill:var(--lemon);animation:twinkle 5s ease-in-out infinite}
-.s1{width:64px;top:16%;left:14%}
-.s2{width:30px;top:26%;right:18%;animation-delay:-1.6s;opacity:.7}
-.s3{width:44px;bottom:18%;right:13%;animation-delay:-3.1s}
-.s4{width:22px;bottom:26%;left:20%;animation-delay:-2.2s;opacity:.6}
-@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.72) rotate(18deg)}}
-.mark{width:76px;height:76px;border-radius:22px;background:var(--pine);display:grid;place-items:center;margin-bottom:28px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
-.mark svg{width:44px;fill:var(--lemon)}
-h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(56px,13vw,128px);line-height:.92;letter-spacing:-.04em}
-h1 span{color:var(--lemon)}
-p.tag{color:var(--mist);font-size:clamp(17px,2.4vw,21px);max-width:430px;margin:22px auto 38px}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--lemon);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;padding:19px 34px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 14px 34px -10px rgba(233,242,90,.55)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -10px rgba(233,242,90,.65)}
-.btn:active{transform:translateY(0)}
-.btn:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.btn svg{width:21px;height:21px}
-.meta{margin-top:16px;font-size:14px;color:var(--mist)}
-details{margin-top:34px;font-size:15px;color:var(--mist);max-width:400px}
-summary{cursor:pointer;list-style:none;display:inline-block;border-bottom:1px solid rgba(169,189,182,.45);padding-bottom:2px;border-radius:2px}
-summary::-webkit-details-marker{display:none}
-details ol{text-align:left;margin:16px 0 0;padding:18px 20px 18px 40px;background:rgba(255,255,255,.05);border-radius:18px}
-details li{margin:6px 0}
-details b{color:#fff;font-weight:600}
-@media(prefers-reduced-motion:reduce){.spark{animation:none}.btn{transition:none}}
-@media(max-width:520px){.s1{width:44px;left:8%;top:9%}.s2{right:10%;top:15%}.s3{right:8%;bottom:9%}.s4{left:10%;bottom:14%}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spark" viewBox="0 0 100 100"><path d="M50 0c5 34 16 45 50 50-34 5-45 16-50 50-5-34-16-45-50-50 34-5 45-16 50-50z"/></symbol></svg>
-<main>
-  <svg class="spark s1" aria-hidden="true"><use href="#spark"/></svg>
-  <svg class="spark s2" aria-hidden="true"><use href="#spark"/></svg>
-  <svg class="spark s3" aria-hidden="true"><use href="#spark"/></svg>
-  <svg class="spark s4" aria-hidden="true"><use href="#spark"/></svg>
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Safisha</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/favicon.ico"/></head>
 
-  <div class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#spark"/></svg></div>
-  <h1>Safisha<span>.</span></h1>
-  <p class="tag">A rated cleaner at your door, booked in minutes.</p>
-
-  <a class="btn" href="https://github.com/CharlesGrs/safisha/releases/latest/download/safisha.apk">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>
-    Download for Android
-  </a>
-  <div class="meta">Free · Nairobi</div>
-
-  <details>
-    <summary>How to install</summary>
-    <ol>
-      <li>Tap <b>Download for Android</b> and open the file when it finishes.</li>
-      <li>If your phone asks, allow your browser to <b>install unknown apps</b>. It asks because the app comes from this page, not the Play Store.</li>
-      <li>Tap <b>Install</b>, open Safisha and create your account.</li>
-    </ol>
-  </details>
-</main>
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-c1269211559d68a947173421d0d4ba1b.js" defer></script><script src="/_expo/static/js/web/entry-27c54ca2df4f678afd7f803a64d2e0b7.js" defer></script>
 </body>
 </html>
